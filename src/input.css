@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca: #ed1556;
+  --color-sidebar: #262626;
+  --color-fundo: #f4f4f6;
+  --color-positivo: #1f7a4d;
+  --font-montserrat: Montserrat, sans-serif;
+}
