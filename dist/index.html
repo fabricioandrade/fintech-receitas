@@ -1,12 +1,176 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fintech - Cadastrar receita</title>
+  <title>Fintech | Cadastrar receita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
-<body class="bg-fundo font-montserrat p-8">
-  <h1 class="text-3xl font-bold text-marca">Teste do Tailwind</h1>
+
+<body class="bg-fundo font-montserrat text-gray-900">
+  <div class="min-h-screen md:flex">
+
+    <!-- Menu lateral -->
+    <aside class="bg-sidebar text-white p-4 md:w-64 md:shrink-0 md:flex md:flex-col">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2 px-2 py-2 md:py-4">
+        <span class="text-xl font-semibold">Fintech</span>
+        <span class="h-2.5 w-6 bg-marca"></span>
+      </div>
+
+      <!-- Navegação -->
+      <nav class="mt-4 md:mt-6" aria-label="Menu principal">
+        <ul class="flex gap-2 overflow-x-auto md:flex-col">
+          <li>
+            <a href="#" class="link-menu">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" />
+              </svg>
+              Início
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-current="page" class="link-menu bg-marca text-white">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+              Receitas
+            </a>
+          </li>
+          <li>
+            <a href="#" class="link-menu">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 19V5" />
+                <path d="m5 12 7-7 7 7" />
+              </svg>
+              Despesas
+            </a>
+          </li>
+          <li>
+            <a href="#" class="link-menu">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="4" />
+              </svg>
+              Metas
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Perfil (só aparece a partir do tablet) -->
+      <div class="mt-auto hidden items-center gap-3 border-t border-white/10 pt-4 md:flex">
+        <span
+          class="flex size-10 items-center justify-center rounded-full bg-pink-100 text-sm font-semibold text-marca">FS</span>
+        <div>
+          <p class="text-sm font-medium">Fabricio Souza</p>
+          <p class="text-xs text-gray-400">Meu perfil</p>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="flex-1 p-4 md:p-10">
+
+      <!-- Cabeçalho da página -->
+      <header>
+        <h1 class="text-2xl font-bold md:text-3xl">Cadastrar receita</h1>
+        <p class="mt-1 text-sm text-gray-500 md:text-base">Adicione suas receitas</p>
+      </header>
+
+      <!-- Área do conteúdo: formulário + resumo -->
+      <div class="mt-8 grid max-w-5xl items-start gap-6 lg:grid-cols-[1fr_22rem]">
+
+        <!-- Formulário (Partes 4 a 7) -->
+        <form class="card">
+          <!-- Descrição -->
+          <div>
+            <label for="descricao" class="rotulo">Descrição</label>
+            <input type="text" id="descricao" name="descricao" placeholder="Ex.: Salário de dezembro" maxlength="60"
+              required class="campo">
+          </div>
+          <!-- Tipo de receita -->
+          <fieldset class="mt-6">
+            <legend class="rotulo">Tipo de receita</legend>
+
+            <div class="flex w-full rounded-lg bg-gray-200 p-1 sm:inline-flex sm:w-auto">
+              <label class="flex-1">
+                <input type="radio" name="tipo" value="salario" class="peer sr-only" checked required>
+                <span class="opcao-tipo">
+                  Salário
+                </span>
+              </label>
+
+              <label class="flex-1">
+                <input type="radio" name="tipo" value="outras" class="peer sr-only">
+                <span class="opcao-tipo">
+                  Outras fontes
+                </span>
+              </label>
+            </div>
+          </fieldset>
+          <!-- Valor e data -->
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+
+            <!-- Valor -->
+            <div>
+              <label for="valor" class="rotulo">Valor</label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-gray-400">R$</span>
+                <input type="text" id="valor" name="valor" inputmode="numeric" placeholder="0,00" maxlength="14"
+                  pattern="\d{1,3}(\.\d{3})*,\d{2}" title="Digite um valor válido, por exemplo 1.500,00" required
+                  class="campo pl-12">
+              </div>
+            </div>
+
+            <!-- Data de recebimento -->
+            <div>
+              <label for="data" class="rotulo">Data de
+                recebimento</label>
+              <input type="date" id="data" name="data" required class="campo text-gray-700">
+            </div>
+
+          </div>
+          <!-- Ações do formulário -->
+          <div class="mt-8 flex flex-col-reverse gap-3 border-t border-gray-200 pt-6 sm:flex-row sm:justify-end">
+            <button type="reset" class="botao-secundario">Cancelar</button>
+            <button type="submit" class="botao-primario">Salvar receita</button>
+          </div>
+        </form>
+
+        <!-- Resumo do mês -->
+        <section class="card" aria-labelledby="titulo-resumo">
+          <h2 id="titulo-resumo" class="text-sm text-gray-500">Receitas de outubro</h2>
+          <p class="mt-1 text-3xl font-bold">R$ 5.000,00</p>
+
+          <ul class="mt-4 border-t-2 border-marca">
+            <li class="flex items-center justify-between gap-4 border-b border-gray-200 py-4">
+              <div>
+                <p class="font-medium">Salário</p>
+                <p class="text-sm text-gray-500"><time datetime="2026-10-05">05 out</time></p>
+              </div>
+              <p class="whitespace-nowrap font-semibold text-positivo">+ R$ 5.000,00</p>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+  <script src="./js/mascara-valor.js"></script>
 </body>
+
 </html>
